@@ -1,8 +1,19 @@
 import React, { useState } from 'react';
-import { KhmerOrnament } from './KhmerOrnament';
+import { UserKbachOrnament } from './UserKbachOrnament';
 import { weddingConfig, GalleryPhoto } from '../config/weddingConfig';
 import { LightboxModal } from './LightboxModal';
 import { Maximize2 } from 'lucide-react';
+import { motion } from 'framer-motion';
+
+const galleryGridReveal = {
+  hidden: {},
+  visible: { transition: { staggerChildren: .09, delayChildren: .08 } },
+};
+
+const galleryPhotoReveal = {
+  hidden: { opacity: 0, y: 28, scale: .9 },
+  visible: { opacity: 1, y: 0, scale: 1 },
+};
 
 export const Gallery: React.FC = () => {
   const [selectedPhoto, setSelectedPhoto] = useState<GalleryPhoto | null>(null);
@@ -12,21 +23,35 @@ export const Gallery: React.FC = () => {
       <div className="container">
         
         {/* Section Title */}
-        <div className="text-center max-w-2xl mx-auto mb-10">
+        <motion.div
+          className="text-center max-w-2xl mx-auto mb-10"
+          initial={{ opacity: 0, y: 24, scale: .96 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: .75, ease: [0.22, 1, 0.36, 1] }}
+        >
           <h2 id="gallery-title" className="khmer-moul-3d text-xl sm:text-3xl md:text-4xl mb-1" lang="km">
-            អាល់ប៊ុមរូបថតមង្គលការ
+            កម្រងរូបភាពអាពាហ៍ពិពាហ៍
           </h2>
           <p className="english-title text-sm tracking-[0.2em] text-[#FCE09B] font-semibold drop-shadow" lang="en">
             Photo Album
           </p>
-          <KhmerOrnament type="divider" className="mt-3" />
-        </div>
+          <UserKbachOrnament className="mt-3" />
+        </motion.div>
 
-        <div className="grid max-w-5xl mx-auto grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-4">
+        <motion.div
+          className="grid max-w-5xl mx-auto grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-4"
+          variants={galleryGridReveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-35px' }}
+        >
           {weddingConfig.gallery.map((photo) => (
-            <button
+            <motion.button
               type="button"
               key={photo.id}
+              variants={galleryPhotoReveal}
+              transition={{ duration: .65, ease: [0.22, 1, 0.36, 1] }}
               aria-haspopup="dialog"
               aria-label={`View ${photo.title}`}
               lang="en"
@@ -36,6 +61,7 @@ export const Gallery: React.FC = () => {
               <img
                 src={photo.url}
                 alt=""
+                style={{ objectPosition: photo.thumbnailPosition }}
                 className="w-full h-full object-cover motion-safe:group-hover:scale-105 motion-safe:transition-transform duration-500 ease-out"
                 loading="lazy"
                 decoding="async"
@@ -50,9 +76,9 @@ export const Gallery: React.FC = () => {
                   <Maximize2 className="w-3.5 h-3.5" />
                 </div>
               </div>
-            </button>
+            </motion.button>
           ))}
-        </div>
+        </motion.div>
 
       </div>
 

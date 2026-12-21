@@ -17,11 +17,21 @@ const countdownUnits = [
   { key: 'seconds', khmer: 'វិនាទី', english: 'Seconds', Icon: Sparkles },
 ] as const;
 
+const countdownReveal = {
+  hidden: {},
+  visible: { transition: { staggerChildren: .12 } },
+};
+
+const countdownItemReveal = {
+  hidden: { opacity: 0, y: 24, scale: .9 },
+  visible: { opacity: 1, y: 0, scale: 1 },
+};
+
 export const Countdown: React.FC = () => {
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
   useEffect(() => {
-    const targetDate = new Date(weddingConfig.weddingDateISO).getTime();
+    const targetDate = new Date(weddingConfig.page2.ceremonyDateISO).getTime();
 
     const updateCountdown = () => {
       const now = new Date().getTime();
@@ -48,43 +58,45 @@ export const Countdown: React.FC = () => {
       <div className="container relative z-10 text-center text-white">
         
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
+          variants={countdownReveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-40px' }}
           className="max-w-3xl mx-auto"
         >
-          <h2 className="english-title text-xs md:text-sm tracking-[0.3em] text-[#DAB870] font-bold uppercase mb-2">
+          <motion.h2 variants={countdownItemReveal} transition={{ duration: .65 }} className="english-title text-xs md:text-sm tracking-[0.3em] text-[#DAB870] font-bold uppercase mb-2">
             SAVE THE DATE
-          </h2>
+          </motion.h2>
           
-          <p className="khmer-moul-3d text-2xl sm:text-3xl md:text-4xl mb-2">
-            {weddingConfig.shortDateKhmer}
-          </p>
+          <motion.p variants={countdownItemReveal} transition={{ duration: .65 }} className="khmer-moul-3d text-2xl sm:text-3xl md:text-4xl mb-2">
+            {weddingConfig.page2.shortDateKhmer}
+          </motion.p>
 
-          <p className="font-serif text-base md:text-xl text-[#DAB870] tracking-wider uppercase mb-10">
-            {weddingConfig.shortDateEnglish}
-          </p>
+          <motion.p variants={countdownItemReveal} transition={{ duration: .65 }} className="countdown-date-english font-serif text-base md:text-xl text-[#DAB870] tracking-wider uppercase mb-10">
+            {weddingConfig.page2.shortDateEnglish}
+          </motion.p>
 
-          <div className="grid grid-cols-4 gap-[clamp(0.35rem,2vw,1.25rem)]">
+          <motion.div variants={countdownReveal} className="countdown-grid grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-2.5">
             {countdownUnits.map(({ key, khmer, english, Icon }) => (
-              <div
+              <motion.div
                 key={key}
-                className="wedding-panel flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl border border-[#DAB870]/60 px-0.5 py-3 shadow-xl sm:gap-2 sm:rounded-3xl sm:p-5"
+                variants={countdownItemReveal}
+                transition={{ duration: .65, ease: [0.22, 1, 0.36, 1] }}
+                className="countdown-card wedding-panel flex min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl border border-[#DAB870]/70 px-3 py-4 shadow-lg sm:gap-1.5 sm:px-2 sm:py-3"
               >
-                <div className="grid size-[clamp(1.75rem,7vw,3rem)] place-items-center rounded-full border border-[#DAB870] bg-[#381e13] text-[#DAB870] shadow-md">
+                <div className="countdown-icon grid size-[clamp(2.25rem,10vw,3.25rem)] place-items-center rounded-full border border-[#DAB870] text-[#DAB870] shadow-md sm:size-[clamp(2rem,5vw,2.75rem)]">
                   <Icon className="size-1/2" aria-hidden="true" />
                 </div>
-                <span className="font-serif text-[clamp(1.35rem,6.5vw,3rem)] font-extrabold tabular-nums leading-none text-transparent bg-linear-to-b from-[#FFF2B3] to-[#DAB870] bg-clip-text">
+                <span className="countdown-number whitespace-nowrap font-serif text-[clamp(2rem,10vw,2.8rem)] font-extrabold tabular-nums leading-none sm:text-[clamp(1.7rem,4.5vw,2.35rem)]">
                   {String(timeLeft[key]).padStart(2, '0')}
                 </span>
-                <span className="font-semibold leading-snug text-[#FCE09B]">
-                  <span className="block text-xs sm:text-sm" lang="km">{khmer}</span>
-                  <span className="block text-[clamp(0.7rem,2.6vw,0.875rem)] uppercase" lang="en">{english}</span>
+                <span className="countdown-label font-semibold leading-snug">
+                  <span className="block whitespace-nowrap text-xs sm:text-[.7rem]" lang="km">{khmer}</span>
+                  <span className="block whitespace-nowrap text-[.62rem] uppercase tracking-[.08em] sm:text-[.56rem]" lang="en">{english}</span>
                 </span>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </motion.div>
 
       </div>

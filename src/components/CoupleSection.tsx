@@ -48,9 +48,6 @@ export const CoupleSection: React.FC = () => {
                 <p className="mb-3 font-serif text-sm font-semibold tracking-wider text-[#DAB870] min-[32rem]:text-base" lang="en">
                   {person.englishName}
                 </p>
-                <p className="khmer-body mt-auto w-full border-t border-[#DAB870]/20 pt-2 text-xs italic text-[#DAB870] min-[32rem]:pt-3 min-[32rem]:text-sm" lang="km">
-                  {person.fatherKhmer} &amp; {person.motherKhmer}
-                </p>
               </article>
             ))}
           </div>

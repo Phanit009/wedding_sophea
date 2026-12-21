@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" fill="none">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff2aa"/><stop offset=".32" stop-color="#efbd48"/><stop offset=".7" stop-color="#cb7e13"/><stop offset="1" stop-color="#945307"/></linearGradient></defs>
+  <g stroke="url(#g)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M260 10c-8 35-29 60-62 84 27-1 47 13 62 42 15-29 35-43 62-42-33-24-54-49-62-84Z" stroke-width="10"/>
+    <path d="M260 43c-5 20-16 36-34 51 17 3 27 13 34 30 7-17 17-27 34-30-18-15-29-31-34-51Z" stroke-width="7"/>
+    <path d="M211 100c-46 5-72 30-78 74 28-26 58-30 93-12-14-24-19-43-15-62ZM309 100c46 5 72 30 78 74-28-26-58-30-93-12 14-24 19-43 15-62Z" stroke-width="8"/>
+    <path d="M144 144c-44-10-84 6-121 47 50-17 91-10 122 23-17-30-17-53-1-70ZM376 144c44-10 84 6 121 47-50-17-91-10-122 23 17-30 17-53 1-70Z" stroke-width="8"/>
+    <path d="M195 161c-25 23-23 51 8 83-3-30 10-50 38-62-20-4-35-11-46-21ZM325 161c25 23 23 51-8 83 3-30-10-50-38-62 20-4 35-11 46-21Z" stroke-width="7"/>
+    <path d="M260 126c7 17 19 29 37 36-18 7-30 19-37 36-7-17-19-29-37-36 18-7 30-19 37-36Z" fill="url(#g)" stroke-width="4"/>
+  </g>
+  <circle cx="260" cy="162" r="10" fill="#fff2af" stroke="#bd7510" stroke-width="5"/>
+</svg>

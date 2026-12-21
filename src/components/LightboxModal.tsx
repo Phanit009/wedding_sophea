@@ -17,6 +17,7 @@ export const LightboxModal = ({
   onSelectPhoto,
 }: LightboxModalProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -50,6 +51,13 @@ export const LightboxModal = ({
         if (event.key === 'ArrowLeft') navigate(-1);
         if (event.key === 'ArrowRight') navigate(1);
       }}
+      onTouchStart={(event) => { touchStartX.current = event.touches[0]?.clientX ?? null; }}
+      onTouchEnd={(event) => {
+        if (touchStartX.current === null) return;
+        const distance = (event.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
+        if (Math.abs(distance) > 45) navigate(distance > 0 ? -1 : 1);
+        touchStartX.current = null;
+      }}
       className="gallery-lightbox open:flex items-center backdrop-blur-md"
     >
       <button
@@ -64,6 +72,7 @@ export const LightboxModal = ({
 
       <figure className="min-w-0 max-w-4xl flex flex-col items-center text-center">
         <img
+          key={photo.id}
           src={photo.url}
           alt={photo.title}
           className="lightbox-photo max-w-full object-contain rounded-xl shadow-2xl border border-white/20"
